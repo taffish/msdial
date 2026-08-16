@@ -1,0 +1,43 @@
+#!/bin/sh
+set -eu
+
+mode=${1:-}
+version=5.5.260323
+testdata=/opt/msdial/share/testdata
+provenance=/opt/msdial/share/provenance/source.txt
+
+case "$mode" in
+  identity)
+    output=$(MSDIALCUI 2>&1)
+    clean=$(printf '%s\n' "$output" | tr -d '\r')
+    printf '%s\n' "$clean" | grep -Fx "Msdial Console App Version ${version}" >/dev/null
+    printf '%s\n' "$clean" | grep -F 'Msdial Console App requires the following args:' >/dev/null
+    test "$(readlink -f "$(command -v msdial)")" = /opt/msdial/MSDIALCUI
+    grep -Fx 'upstream_commit=4a9b5cd8f572261bd7ed4ad148cd285f4a63eb6d' "$provenance" >/dev/null
+    grep -Fx 'release_asset_sha256=05d7b8a08acf3a4fdb61fcfd6d315764a36dc2afba51fae935971a43c01a3681' "$provenance" >/dev/null
+    grep -Fx 'raw_data_handler=RawDataHandler-Vendor-UnSupported' "$provenance" >/dev/null
+    ;;
+  core)
+    tmp=$(mktemp -d /tmp/taf-msdial-smoke.XXXXXX)
+    trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+    cp "$testdata/input.msp" "$tmp/input.msp"
+    cp "$testdata/method.txt" "$tmp/method.txt"
+    MSDIALCUI msn \
+      -i "$tmp/input.msp" \
+      -o "$tmp/output.edge" \
+      -m "$tmp/method.txt" \
+      -ionmode Positive >"$tmp/run.log" 2>&1
+    grep -Fx 'Total records count: 2' "$tmp/run.log" >/dev/null
+    test -s "$tmp/output.edge"
+    grep -Fx 'SourceID	TargetID	Score	MatchPeakCount' "$tmp/output.edge" >/dev/null
+    grep -Fx 'smoke-a	smoke-b	1	3' "$tmp/output.edge" >/dev/null
+    ;;
+  errors)
+    output=$(MSDIALCUI unsupported -i /tmp -o /tmp -m /tmp/not-used 2>&1)
+    printf '%s\n' "$output" | grep -F "Invalid analysis type. Valid options are:" >/dev/null
+    ;;
+  *)
+    echo "usage: msdial-smoke {identity|core|errors}" >&2
+    exit 64
+    ;;
+esac

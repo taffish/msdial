@@ -1,0 +1,8 @@
+MnSpectrumSimilarityCutOff: 1
+MnRelativeAbundanceCutOff: 0
+MnAbsoluteAbundanceCutOff: 0
+MnMassTolerance: 0.05
+MinimumPeakMatch: 2
+MaxEdgeNumberPerNode: 6
+MaxPrecursorDifference: 400
+MsmsSimilarityCalc: Bonanza

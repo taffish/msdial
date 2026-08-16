@@ -1,0 +1,51 @@
+[package]
+name = "msdial"
+kind = "tool"
+version = "5.5.260323"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/msdial"
+
+[command]
+name = "taf-msdial"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/msdial:5.5.260323-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64"
+
+[meta]
+domain = "bio"
+categories = ["metabolomics", "lipidomics", "mass-spectrometry", "data-analysis", "molecular-networking"]
+keywords = ["MS-DIAL", "MSDIALCUI", "LC-MS", "GC-MS", "ion mobility", "mass spectrometry", "metabolomics", "lipidomics", "mzML", "netCDF", "ABF", "molecular networking"]
+description = "Official MS-DIAL 5.5.260323 Linux console runtime for GC-MS, LC-MS, LC-IM-MS, DI-MS, IM-MS, and MSP molecular-network analysis."
+
+[upstream]
+name = "MS-DIAL"
+type = "github"
+repo = "systemsomicslab/MsdialWorkbench"
+homepage = "https://systemsomicslab.github.io/compms/msdial/main.html"
+manual = "https://systemsomicslab.github.io/mtbinfo.github.io/"
+repository = "https://github.com/systemsomicslab/MsdialWorkbench"
+release_url = "https://github.com/systemsomicslab/MsdialWorkbench/releases/tag/MSDIAL-v5.5.260323"
+downloads = "https://github.com/systemsomicslab/MsdialWorkbench/releases/download/MSDIAL-v5.5.260323/MSDIAL.console.v5.5.260323-linux-net8.zip; https://github.com/systemsomicslab/MsdialWorkbench/archive/refs/tags/MSDIAL-v5.5.260323.tar.gz"
+version = "5.5.260323"
+commit = "4a9b5cd8f572261bd7ed4ad148cd285f4a63eb6d"
+license = "CC-BY-4.0"
+citation = "Tsugawa H, Ikeda K, Takahashi M, et al. A lipidome atlas in MS-DIAL 4. Nature Biotechnology 38, 1159-1163 (2020)."
+doi = "10.1038/s41587-020-0531-2"
+watch = "tags"
+strip_prefix = "MSDIAL-v"
+
+[smoke]
+backend = "docker"
+timeout = 180
+exist = ["MSDIALCUI", "msdial", "msdial-smoke", "bash", "cp", "grep", "mktemp", "readlink", "rm", "tr"]
+test = ["msdial-smoke identity", "msdial-smoke core", "msdial-smoke errors"]
