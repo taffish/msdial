@@ -1,43 +1,85 @@
 #!/bin/sh
 set -eu
-
-mode=${1:-}
-version=5.5.260323
-testdata=/opt/msdial/share/testdata
-provenance=/opt/msdial/share/provenance/source.txt
-
+mode=$1
+data=/opt/msdial/share/testdata
 case "$mode" in
   identity)
-    output=$(MSDIALCUI 2>&1)
-    clean=$(printf '%s\n' "$output" | tr -d '\r')
-    printf '%s\n' "$clean" | grep -Fx "Msdial Console App Version ${version}" >/dev/null
-    printf '%s\n' "$clean" | grep -F 'Msdial Console App requires the following args:' >/dev/null
+    test "$(MSDIALCUI --version)" = 5.5.260817
     test "$(readlink -f "$(command -v msdial)")" = /opt/msdial/MSDIALCUI
-    grep -Fx 'upstream_commit=4a9b5cd8f572261bd7ed4ad148cd285f4a63eb6d' "$provenance" >/dev/null
-    grep -Fx 'release_asset_sha256=05d7b8a08acf3a4fdb61fcfd6d315764a36dc2afba51fae935971a43c01a3681' "$provenance" >/dev/null
-    grep -Fx 'raw_data_handler=RawDataHandler-Vendor-UnSupported' "$provenance" >/dev/null
+    MSDIALCUI --help | grep -F 'MSDIAL Console Application 5.5.260817' >/dev/null
+    MSDIALCUI capabilities | grep -Fx 'lcms_alignment_qa_matrix' >/dev/null
+    grep -Fx 'upstream_commit=4432a58e605153bd82b469a30c6f14dd5e25e3f1' /opt/msdial/share/provenance/source.txt >/dev/null
+    test -s /opt/msdial/share/source/msdial-cli-input.patch
+    test -s /opt/msdial/share/source/msdial-source.tar.gz
+    test -s /opt/msdial/share/notices/inventory.json
     ;;
-  core)
+  resources)
+    msdial-resources list | grep -F 'msp/MSMS-Pos-MetaboBASE' >/dev/null
+    msdial-resources install --member msp/MSMS-Pos-MetaboBASE --dry-run | grep -F 'CC-BY-4.0' >/dev/null
+    ;;
+  core|lcms|eic|errors)
     tmp=$(mktemp -d /tmp/taf-msdial-smoke.XXXXXX)
-    trap 'rm -rf "$tmp"' EXIT HUP INT TERM
-    cp "$testdata/input.msp" "$tmp/input.msp"
-    cp "$testdata/method.txt" "$tmp/method.txt"
-    MSDIALCUI msn \
-      -i "$tmp/input.msp" \
-      -o "$tmp/output.edge" \
-      -m "$tmp/method.txt" \
-      -ionmode Positive >"$tmp/run.log" 2>&1
-    grep -Fx 'Total records count: 2' "$tmp/run.log" >/dev/null
-    test -s "$tmp/output.edge"
-    grep -Fx 'SourceID	TargetID	Score	MatchPeakCount' "$tmp/output.edge" >/dev/null
-    grep -Fx 'smoke-a	smoke-b	1	3' "$tmp/output.edge" >/dev/null
+    cleanup() {
+        rc=$?
+        if test "$rc" -ne 0; then
+            printf >&2 'msdial-smoke stage=%s exit=%s\n' "$mode" "$rc"
+            for log in "$tmp"/*.log; do
+                test -f "$log" || continue
+                printf >&2 '%s\n' "--- ${log##*/} (tail) ---"
+                tail -n 35 "$log" >&2 || :
+            done
+        fi
+        rm -rf "$tmp"
+        exit "$rc"
+    }
+    trap cleanup EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+    trap 'exit 129' HUP
+    case "$mode" in
+      core)
+        cp "$data/input.msp" "$tmp/input.msp"
+        cp "$data/method.txt" "$tmp/method.txt"
+        MSDIALCUI msn -i "$tmp/input.msp" -o "$tmp/output.edge" -m "$tmp/method.txt" -ionmode Positive >"$tmp/run.log" 2>&1
+        grep -Fx 'Total records count: 2' "$tmp/run.log" >/dev/null
+        grep -Fx 'SourceID	TargetID	Score	MatchPeakCount' "$tmp/output.edge" >/dev/null
+        grep -Fx 'smoke-a	smoke-b	1	3' "$tmp/output.edge" >/dev/null
+        ;;
+      lcms)
+        mkdir "$tmp/input" "$tmp/out"
+        cp "$data"/synthetic/*.mzML "$tmp/input/"
+        MSDIALCUI lcms -i "$tmp/input" -o "$tmp/out" -m "$data/lcms-method.txt" -p >"$tmp/run.log" 2>&1
+        python3 - "$tmp" <<'PY'
+import csv, pathlib, sys
+root=pathlib.Path(sys.argv[1])
+for name in ('synthetic-0','synthetic-1'):
+    rows=list(csv.DictReader((root/'out'/f'{name}.mdpeak').open(),delimiter='\t'))
+    assert len(rows)>=2
+    assert any(abs(float(r['Precursor m/z'])-200)<.001 and float(r['Height'])>50000 for r in rows)
+    assert (root/'out'/f'{name}.mdmsp').stat().st_size>0
+assert len(list((root/'out').glob('*.mdproject')))==1
+assert len(list((root/'input').glob('*.pai2')))==2
+PY
+        ;;
+      eic)
+        cp "$data/synthetic/synthetic-0.mzML" "$tmp/input.mzML"
+        MSDIALCUI eic raw -i "$tmp/input.mzML" -o "$tmp/eic.csv" --target 200 --target 0.01 >"$tmp/run.log" 2>&1
+        python3 - "$tmp/eic.csv" <<'PY'
+import csv, sys
+rows=list(csv.DictReader(open(sys.argv[1])))
+assert len(rows)==61
+assert all(float(r['TargetMz'])==200 for r in rows)
+assert max(float(r['Intensity']) for r in rows)>100000
+PY
+        ;;
+      errors)
+        if MSDIALCUI msn -i "$tmp/absent.msp" -o "$tmp/out" -m "$data/method.txt" >"$tmp/error.log" 2>&1; then exit 1; else rc=$?; fi
+        test "$rc" -eq 1
+        grep -F 'Input path does not exist.' "$tmp/error.log" >/dev/null
+        if MSDIALCUI unsupported >"$tmp/error2.log" 2>&1; then exit 1; fi
+        grep -F 'Unrecognized command' "$tmp/error2.log" >/dev/null
+        ;;
+    esac
     ;;
-  errors)
-    output=$(MSDIALCUI unsupported -i /tmp -o /tmp -m /tmp/not-used 2>&1)
-    printf '%s\n' "$output" | grep -F "Invalid analysis type. Valid options are:" >/dev/null
-    ;;
-  *)
-    echo "usage: msdial-smoke {identity|core|errors}" >&2
-    exit 64
-    ;;
+  *) echo 'usage: msdial-smoke {identity|resources|core|lcms|eic|errors}' >&2; exit 64;;
 esac

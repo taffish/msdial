@@ -1,0 +1,51 @@
+<shell>
+# Library discovery only mounts a catalog root; the method still selects scientific inputs.
+taf_msdial_safe_path() {
+    test -n "$1" && test "$(printf '%s' "$1" | tr -d ' \011\012\013\014\015\052\054\072\077\133\135')" = "$1"
+}
+taf_msdial_fail() { printf >&2 'taf-msdial: %s\n' "$1"; exit 64; }
+taf_msdial_install=
+if test "${TAFFISH_MSDIAL_LIBRARY_INSTALL_ROOT+x}" = x; then
+    taf_msdial_install=${TAFFISH_MSDIAL_LIBRARY_INSTALL_ROOT:-}
+    test -d "$taf_msdial_install" && test -w "$taf_msdial_install" && ! test -L "$taf_msdial_install" || taf_msdial_fail 'install root must be an existing writable real directory'
+    taf_msdial_install=$(CDPATH= cd "$taf_msdial_install" && pwd -P)
+    taf_msdial_safe_path "$taf_msdial_install" || taf_msdial_fail 'install root contains unsupported whitespace, comma, colon or glob characters'
+fi
+taf_msdial_data=
+taf_msdial_auto=${TAFFISH_MSDIAL_LIBRARY_AUTO_MOUNT:-1}
+case "$taf_msdial_auto" in 0|1) ;; *) taf_msdial_fail 'TAFFISH_MSDIAL_LIBRARY_AUTO_MOUNT must be 0 or 1';; esac
+if test -z "$taf_msdial_install" && test "$taf_msdial_auto" = 1; then
+    if test "${TAFFISH_MSDIAL_LIBRARY_PATH+x}" = x; then
+        taf_msdial_data=${TAFFISH_MSDIAL_LIBRARY_PATH:-}
+        test -n "$taf_msdial_data" || taf_msdial_fail 'TAFFISH_MSDIAL_LIBRARY_PATH is empty'
+    else
+        for taf_msdial_candidate in \
+            "${XDG_DATA_HOME:-${HOME:-}/.local/share}/taffish/databases/msdial/zenodo-10951913-11399747" \
+            /usr/local/share/taffish/databases/msdial/zenodo-10951913-11399747 \
+            /opt/taffish/databases/msdial/zenodo-10951913-11399747; do
+            if test -e "$taf_msdial_candidate" || test -L "$taf_msdial_candidate"; then
+                taf_msdial_data=$taf_msdial_candidate
+                break
+            fi
+        done
+    fi
+    if test -n "$taf_msdial_data"; then
+        test -d "$taf_msdial_data" || taf_msdial_fail 'selected library root is absent or a broken link'
+        taf_msdial_data=$(CDPATH= cd "$taf_msdial_data" && pwd -P)
+        taf_msdial_safe_path "$taf_msdial_data" || taf_msdial_fail 'library root contains unsupported whitespace, comma, colon or glob characters; use a safe path or manual backend bind'
+    fi
+fi
+
+# End host-only selection. Resolve a valid root alias, but validate every internal path in the image.
+if test -n "$taf_msdial_data"; then
+if
+<container:ghcr.io/taffish/msdial:5.5.260817-r1$@[docker/podman: --platform linux/amd64][docker: --user=$(id -u):$(id -g)][podman: --userns=keep-id --user=$(id -u):$(id -g)][docker/podman: --volume=$taf_msdial_data:/opt/taffish/databases/msdial:ro][apptainer: --bind=$taf_msdial_data:/opt/taffish/databases/msdial:ro]>
+msdial-resources verify-root
+<shell>
+then :; else
+    taf_msdial_fail 'selected library failed full integrity validation; repair/select it explicitly, or disable discovery with TAFFISH_MSDIAL_LIBRARY_AUTO_MOUNT=0'
+fi
+fi
+
+<taf-app:container:ghcr.io/taffish/msdial:5.5.260817-r1$@[docker/podman: --platform linux/amd64][docker: --user=$(id -u):$(id -g)][podman: --userns=keep-id --user=$(id -u):$(id -g)][docker/podman: $(if test -n "$taf_msdial_install"; then printf -- '--volume=%s:/library-install' "$taf_msdial_install"; fi) $(if test -n "$taf_msdial_data"; then printf -- '--volume=%s:/opt/taffish/databases/msdial:ro' "$taf_msdial_data"; fi)][apptainer: $(if test -n "$taf_msdial_install"; then printf -- '--bind=%s:/library-install' "$taf_msdial_install"; fi) $(if test -n "$taf_msdial_data"; then printf -- '--bind=%s:/opt/taffish/databases/msdial:ro' "$taf_msdial_data"; fi)]>
+MSDIALCUI ::*ARGV*::

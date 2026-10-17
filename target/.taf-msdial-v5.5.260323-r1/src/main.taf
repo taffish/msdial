@@ -1,2 +1,0 @@
-<taf-app:container:ghcr.io/taffish/msdial:5.5.260323-r1$@[docker/podman: --platform linux/amd64]>
-MSDIALCUI ::*ARGV*::

@@ -1,0 +1,578 @@
+{
+  "schema": "taffish.msdial.resources.v1",
+  "identity": "zenodo-10951913-11399747",
+  "license": "CC-BY-4.0",
+  "attribution": "MS-DIAL spectral library contributors; see the fixed Zenodo records and constituent source attributions",
+  "members": [
+    {
+      "id": "msp/BioMSMS-Neg-PlaSMA",
+      "file": "BioMSMS-Neg-PlaSMA.msp",
+      "size": 1277522,
+      "md5": "57f758f2608beaa7ad8bca6b654a6b15",
+      "url": "https://zenodo.org/api/records/10951913/files/BioMSMS-Neg-PlaSMA.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Neg-GNPS",
+      "file": "MSMS-Neg-GNPS.msp",
+      "size": 1979579,
+      "md5": "d981c85e17de39b579e3d07364d837e4",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Neg-GNPS.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Pos-bmdms-np_20200811",
+      "file": "MSMS-Pos-bmdms-np_20200811.msp",
+      "size": 138214189,
+      "md5": "343befff3e53e6397c5002edc5c584ea",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Pos-bmdms-np_20200811.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS_Public_EXP_NEG_VS17",
+      "file": "MSMS_Public_EXP_NEG_VS17.msp",
+      "size": 49176461,
+      "md5": "05385e2770f3795a0810de984f88f5f6",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS_Public_EXP_NEG_VS17.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_MassBank-Restek-RIKEN-VS2-replacedByFiehnRI",
+      "file": "GCMS DB_MassBank-Restek-RIKEN-VS2-replacedByFiehnRI.msp",
+      "size": 325969,
+      "md5": "84ba66508b8a32846cf7f723779353a8",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_MassBank-Restek-RIKEN-VS2-replacedByFiehnRI.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_InertCap_5MS-NP_GLscience-VS2",
+      "file": "GCMS DB_InertCap 5MS-NP_GLscience-VS2.msp",
+      "size": 329966,
+      "md5": "aac7603735206e5a636ff467058a72af",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_InertCap%205MS-NP_GLscience-VS2.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Neg-MetaboBASE",
+      "file": "MSMS-Neg-MetaboBASE.msp",
+      "size": 896228,
+      "md5": "bfcde14a93ce5d62a4833e65f77785b8",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Neg-MetaboBASE.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Pos-MassBankEU",
+      "file": "MSMS-Pos-MassBankEU.msp",
+      "size": 446638,
+      "md5": "faec1717981433a404269e12545d9f44",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Pos-MassBankEU.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Public-Pos-VS17",
+      "file": "MSMS-Public-Pos-VS17.msp",
+      "size": 207969302,
+      "md5": "bc97c2d6f1164f836fdebb7ad5aa518a",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Public-Pos-VS17.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_AllPublic-FiehnRI-VS2",
+      "file": "GCMS DB_AllPublic-FiehnRI-VS2.msp",
+      "size": 11300100,
+      "md5": "6076c75e57c1f0b2e6d0dac587ed4582",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_AllPublic-FiehnRI-VS2.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_InertCap_5MS_GLscience-VS2",
+      "file": "GCMS DB_InertCap 5MS_GLscience-VS2.msp",
+      "size": 329966,
+      "md5": "aac7603735206e5a636ff467058a72af",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_InertCap%205MS_GLscience-VS2.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Neg-PlaSMA",
+      "file": "MSMS-Neg-PlaSMA.msp",
+      "size": 3510074,
+      "md5": "c5da379831fe2421657aacd89e44cfc7",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Neg-PlaSMA.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_FiehnBinbase-FiehnRI-VS2",
+      "file": "GCMS DB_FiehnBinbase-FiehnRI-VS2.msp",
+      "size": 1758726,
+      "md5": "ee64d6fc935cb06c9a239b86790beaee",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_FiehnBinbase-FiehnRI-VS2.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Neg-RikenOxPLs",
+      "file": "MSMS-Neg-RikenOxPLs.msp",
+      "size": 1705216,
+      "md5": "bf3bedc880da3b6ce29559787e9589cf",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Neg-RikenOxPLs.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/BioMSMS-Pos-PlaSMA",
+      "file": "BioMSMS-Pos-PlaSMA.msp",
+      "size": 2520016,
+      "md5": "5e1da1b4a5bc571c8eaa41ad01ddcb56",
+      "url": "https://zenodo.org/api/records/10951913/files/BioMSMS-Pos-PlaSMA.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_MoNA-Volatile-FiehnRI",
+      "file": "GCMS DB_MoNA-Volatile-FiehnRI.msp",
+      "size": 473088,
+      "md5": "a7e4b00f004d066041ef9839dd7ffab1",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_MoNA-Volatile-FiehnRI.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_MoNA-Volatile-KovatsRI",
+      "file": "GCMS DB_MoNA-Volatile-KovatsRI.msp",
+      "size": 472621,
+      "md5": "2e65c1b93be977e4c3a05ed6e778e2c1",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_MoNA-Volatile-KovatsRI.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_MassBank-CPSil8-OsakaUniv-VS2-replacedByFiehnRI",
+      "file": "GCMS DB_MassBank-CPSil8-OsakaUniv-VS2-replacedByFiehnRI.msp",
+      "size": 678451,
+      "md5": "1b8c276990125ceafc9bf1e979ba6ca8",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_MassBank-CPSil8-OsakaUniv-VS2-replacedByFiehnRI.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_MassBank-Restek-Kazusa-VS2",
+      "file": "GCMS DB_MassBank-Restek-Kazusa-VS2.msp",
+      "size": 415599,
+      "md5": "63672fac08c38e73b0691e677e24716f",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_MassBank-Restek-Kazusa-VS2.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/KI-GIAR_zic-HILIC_Pos_v0.90",
+      "file": "KI-GIAR_zic-HILIC_Pos_v0.90.msp",
+      "size": 2131540,
+      "md5": "c9c391a0e658f3f72d7823ebe7350944",
+      "url": "https://zenodo.org/api/records/10951913/files/KI-GIAR_zic-HILIC_Pos_v0.90.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Pos-MassBank",
+      "file": "MSMS-Pos-MassBank.msp",
+      "size": 5497033,
+      "md5": "7d83918e7f539adccf8ce1605e1f6b50",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Pos-MassBank.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_MassBank-CPSil8-OsakaUniv-VS2",
+      "file": "GCMS DB_MassBank-CPSil8-OsakaUniv-VS2.msp",
+      "size": 678527,
+      "md5": "eb6eecf8a741536d837714e47b401e82",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_MassBank-CPSil8-OsakaUniv-VS2.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS_Public_ExpBioInsilico_NEG_VS17",
+      "file": "MSMS_Public_ExpBioInsilico_NEG_VS17.msp",
+      "size": 53854101,
+      "md5": "aad7dcfc6c068989805c2b4db650ed4a",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS_Public_ExpBioInsilico_NEG_VS17.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_MassBank-Restek-RIKEN-VS2",
+      "file": "GCMS DB_MassBank-Restek-RIKEN-VS2.msp",
+      "size": 325488,
+      "md5": "b65795eb28361e58e9b4e7a9b68de697",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_MassBank-Restek-RIKEN-VS2.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Pos-Respect",
+      "file": "MSMS-Pos-Respect.msp",
+      "size": 1217971,
+      "md5": "c6551b74e4f9415113f30bcdd4591407",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Pos-Respect.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB-Public-KovatsRI-VS3",
+      "file": "GCMS DB-Public-KovatsRI-VS3.msp",
+      "size": 23075883,
+      "md5": "34c20f2d8fbfb21c53b44e7ebab6b1ad",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB-Public-KovatsRI-VS3.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Pos-MetaboBASE",
+      "file": "MSMS-Pos-MetaboBASE.msp",
+      "size": 6702,
+      "md5": "efbc9211e67ada762f1daaf4fa85c712",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Pos-MetaboBASE.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_FiehnBinbase-KovatRI-VS2",
+      "file": "GCMS DB_FiehnBinbase-KovatRI-VS2.msp",
+      "size": 1759569,
+      "md5": "fd0a1595a76caf1e722f1821ba51332c",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_FiehnBinbase-KovatRI-VS2.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Neg-MassBankEU",
+      "file": "MSMS-Neg-MassBankEU.msp",
+      "size": 51393,
+      "md5": "35f6de4bca2fca16902f7fdcb49a40e3",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Neg-MassBankEU.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Pos-PlaSMA",
+      "file": "MSMS-Pos-PlaSMA.msp",
+      "size": 6031463,
+      "md5": "d1f547402d007f3e00729f3e1ec1611a",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Pos-PlaSMA.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB-Public-FiehnRI-VS3",
+      "file": "GCMS DB-Public-FiehnRI-VS3.msp",
+      "size": 23073288,
+      "md5": "dc03f35bd11ca2c666fe9aff0e2d4a3c",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB-Public-FiehnRI-VS3.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_InertCap_5MS-NP_GLscience-VS2-replacedByFiehnRI",
+      "file": "GCMS DB_InertCap 5MS-NP_GLscience-VS2-replacedByFiehnRI.msp",
+      "size": 330375,
+      "md5": "b3d880f94278ac42414da3dfe36921b9",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_InertCap%205MS-NP_GLscience-VS2-replacedByFiehnRI.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Neg-FiehnHILIC",
+      "file": "MSMS-Neg-FiehnHILIC.msp",
+      "size": 847055,
+      "md5": "403398ef09005a4c84eb4484fffaa26c",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Neg-FiehnHILIC.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Neg-CASMI2016",
+      "file": "MSMS-Neg-CASMI2016.msp",
+      "size": 97265,
+      "md5": "2e016925b8418447cf8d642986105ced",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Neg-CASMI2016.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_InertCap_5MS_GLscience-VS2-replacedByFiehnRI",
+      "file": "GCMS DB_InertCap 5MS_GLscience-VS2-replacedByFiehnRI.msp",
+      "size": 330375,
+      "md5": "b3d880f94278ac42414da3dfe36921b9",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_InertCap%205MS_GLscience-VS2-replacedByFiehnRI.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Pos-Vaniya-Fiehn_Natural_Products_Library_20200109",
+      "file": "MSMS-Pos-Vaniya-Fiehn_Natural_Products_Library_20200109.msp",
+      "size": 32640807,
+      "md5": "7f9257d102960d50ab2ee912a1d3d367",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Pos-Vaniya-Fiehn_Natural_Products_Library_20200109.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Pos-Pathogen_Box_20200109",
+      "file": "MSMS-Pos-Pathogen_Box_20200109.msp",
+      "size": 190891,
+      "md5": "d98cdc4db0b8d926c78a644b1172f7d0",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Pos-Pathogen_Box_20200109.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Public-Pos-VS15",
+      "file": "MSMS-Public-Pos-VS15.msp",
+      "size": 210655649,
+      "md5": "dc60a9509b88a1e132080462adf604da",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Public-Pos-VS15.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Public-Neg-VS17",
+      "file": "MSMS-Public-Neg-VS17.msp",
+      "size": 31312855,
+      "md5": "12459c220f2447c1f58add90e484f99e",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Public-Neg-VS17.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Neg-MassBank",
+      "file": "MSMS-Neg-MassBank.msp",
+      "size": 2649445,
+      "md5": "f4887e89f18a8b9ed0110128d8e47f6c",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Neg-MassBank.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Neg-Respect",
+      "file": "MSMS-Neg-Respect.msp",
+      "size": 719223,
+      "md5": "16a35cc626aafd0ef58ebdc52d654c9e",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Neg-Respect.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/GCMS_DB_MassBank-Restek-Kazusa-VS2-replacedByFiehnRI",
+      "file": "GCMS DB_MassBank-Restek-Kazusa-VS2-replacedByFiehnRI.msp",
+      "size": 415978,
+      "md5": "e04d04639dcbe4a62df8174fdb840665",
+      "url": "https://zenodo.org/api/records/10951913/files/GCMS%20DB_MassBank-Restek-Kazusa-VS2-replacedByFiehnRI.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Neg-PFAS_20200806",
+      "file": "MSMS-Neg-PFAS_20200806.msp",
+      "size": 3436806,
+      "md5": "dc5a48ad80cbe0b094caf97cecfcb4fd",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Neg-PFAS_20200806.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Neg-Vaniya-Fiehn_Natural_Products_Library_20200109",
+      "file": "MSMS-Neg-Vaniya-Fiehn_Natural_Products_Library_20200109.msp",
+      "size": 14448765,
+      "md5": "de4d735c312d3de3a2fc9918cdb6052c",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Neg-Vaniya-Fiehn_Natural_Products_Library_20200109.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Pos-FiehnHILIC",
+      "file": "MSMS-Pos-FiehnHILIC.msp",
+      "size": 1299210,
+      "md5": "977b9fb32b5284e8bbe2e0f053d21a31",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Pos-FiehnHILIC.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS_Public_ExpBioInsilico_Pos_VS17",
+      "file": "MSMS_Public_ExpBioInsilico_Pos_VS17.msp",
+      "size": 271652526,
+      "md5": "30e752b883115204a8005af02a45da47",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS_Public_ExpBioInsilico_Pos_VS17.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Public-Neg-VS16",
+      "file": "MSMS-Public-Neg-VS16.msp",
+      "size": 31312836,
+      "md5": "6e6f590114c3cbe71097c058f10f08b6",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Public-Neg-VS16.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Pos-CASMI2016",
+      "file": "MSMS-Pos-CASMI2016.msp",
+      "size": 292817,
+      "md5": "234464659187644b475c7feae3576e09",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Pos-CASMI2016.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Pos-GNPS",
+      "file": "MSMS-Pos-GNPS.msp",
+      "size": 14297018,
+      "md5": "ac725f8df1bda3f36e3383185e6ad07f",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Pos-GNPS.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Public-Neg-VS15",
+      "file": "MSMS-Public-Neg-VS15.msp",
+      "size": 32172511,
+      "md5": "b6d11f2d52367ecc9f4d0ceee0bbc335",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Public-Neg-VS15.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS-Public-Pos-VS16",
+      "file": "MSMS-Public-Pos-VS16.msp",
+      "size": 207968009,
+      "md5": "59c29826bfaa4c6098a52be973a8f974",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS-Public-Pos-VS16.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "msp/MSMS_Public_EXP_Pos_VS17",
+      "file": "MSMS_Public_EXP_Pos_VS17.msp",
+      "size": 269325487,
+      "md5": "acef09721ed463eabe9bb4bb08d33a3d",
+      "url": "https://zenodo.org/api/records/10951913/files/MSMS_Public_EXP_Pos_VS17.msp/content",
+      "record": "10951913",
+      "type": "MSP",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "lbm/LipidMsmsBinaryDB-VS68-SaitoK",
+      "file": "LipidMsmsBinaryDB-VS68-SaitoK.lbm2",
+      "size": 126910313,
+      "md5": "e8790046f81ceef0269bd49e553adb0b",
+      "url": "https://zenodo.org/api/records/11399747/files/LipidMsmsBinaryDB-VS68-SaitoK.lbm2/content",
+      "record": "11399747",
+      "type": "LBM2",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "lbm/Msp20230427074147_conventional_converted_dev",
+      "file": "Msp20230427074147_conventional_converted_dev.lbm2",
+      "size": 585422481,
+      "md5": "450bd7cca09ea4408bd7e70f23145579",
+      "url": "https://zenodo.org/api/records/11399747/files/Msp20230427074147_conventional_converted_dev.lbm2/content",
+      "record": "11399747",
+      "type": "LBM2",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "lbm/Msp20221205132019_conventional_converted",
+      "file": "Msp20221205132019_conventional_converted.lbm2",
+      "size": 372248075,
+      "md5": "0f8de23d9e4aaa544c3055de17a6da1d",
+      "url": "https://zenodo.org/api/records/11399747/files/Msp20221205132019_conventional_converted.lbm2/content",
+      "record": "11399747",
+      "type": "LBM2",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "lbm/LipidMsmsBinaryDB-VS68-AritaM",
+      "file": "LipidMsmsBinaryDB-VS68-AritaM.lbm2",
+      "size": 128391039,
+      "md5": "34ebd58c49014163ffbdb5bad8048607",
+      "url": "https://zenodo.org/api/records/11399747/files/LipidMsmsBinaryDB-VS68-AritaM.lbm2/content",
+      "record": "11399747",
+      "type": "LBM2",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "lbm/LipidMsmsBinaryDB-VS68-FiehnO",
+      "file": "LipidMsmsBinaryDB-VS68-FiehnO.lbm2",
+      "size": 126318777,
+      "md5": "f7a8a0922be7d77c70f4af6be729ce0a",
+      "url": "https://zenodo.org/api/records/11399747/files/LipidMsmsBinaryDB-VS68-FiehnO.lbm2/content",
+      "record": "11399747",
+      "type": "LBM2",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

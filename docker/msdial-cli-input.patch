@@ -1,0 +1,42 @@
+--- a/tests/MSDIAL5/MsdialCoreTestApp/Process/MainProcess.cs
++++ b/tests/MSDIAL5/MsdialCoreTestApp/Process/MainProcess.cs
+@@ -380,8 +380,9 @@
+             DefaultValueFactory = _ => false,
+         };
+         inputOpt.Validators.Add(result => {
+-            var input = result.GetValueOrDefault<FileSystemInfo>();
+-            if (input is null || !input.Exists) {
++            // TAFFISH: validate the declared string option; analysis algorithms are unchanged.
++            var input = result.GetValueOrDefault<string>();
++            if (string.IsNullOrEmpty(input) || (!File.Exists(input) && !Directory.Exists(input))) {
+                 result.AddError("Input path does not exist.");
+             }
+         });
+@@ -430,17 +431,22 @@
+ 
+                 if (Directory.Exists(input)) {
+                     if (allEdgeExport){
+-                        return new MoleculerNetworkProcess().Run4AllEdgeGeneration(input, output, methodFile.FullName, ionmode, overwrite);
++                        new MoleculerNetworkProcess().Run4AllEdgeGeneration(input, output, methodFile.FullName, ionmode, overwrite);
++                        return 0; // Legacy routines return 1 on normal completion; exceptions remain failures below.
+                     }
+-                    else
+-                        return new MoleculerNetworkProcess().Run(input, output, methodFile.FullName, ionmode, overwrite);
++                    else {
++                        new MoleculerNetworkProcess().Run(input, output, methodFile.FullName, ionmode, overwrite);
++                        return 0;
++                    }
+                 }
+                 else {
+                     if (targetFile != null && targetFile.Exists) {
+-                        return new MoleculerNetworkProcess().Map2TargetFile(targetFile.FullName, input, methodFile.FullName, output, ionmode);
++                        new MoleculerNetworkProcess().Map2TargetFile(targetFile.FullName, input, methodFile.FullName, output, ionmode);
++                        return 0;
+                     }
+                     else {
+-                        return new MoleculerNetworkProcess().Run4Onefile(input, output, methodFile.FullName, ionmode);
++                        new MoleculerNetworkProcess().Run4Onefile(input, output, methodFile.FullName, ionmode);
++                        return 0;
+                     }
+                 }
+             }

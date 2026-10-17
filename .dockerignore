@@ -1,0 +1,9 @@
+.git
+target
+docs
+tests
+release.md
+README.md
+**/__pycache__
+**/._*
+.DS_Store

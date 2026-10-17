@@ -1,0 +1,10 @@
+MS1 data type: Centroid
+MS2 data type: Centroid
+Ion mode: Positive
+Target omics: Metabolomics
+Acquisition type: DDA
+Minimum peak width: 5
+Minimum peak height: 100
+Smoothing method: LinearWeightedMovingAverage
+Smoothing level: 2
+Together with alignment: false
