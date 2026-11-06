@@ -4,20 +4,22 @@ mode=$1
 data=/opt/msdial/share/testdata
 case "$mode" in
   identity)
-    test "$(MSDIALCUI --version)" = 5.5.260817
+    expected=$(printf '%s\n' '5.5.261105' 'commit b0305d327c9b77816496c8bcc2bfdb7f259f6b97')
+    test "$(MSDIALCUI --version)" = "$expected"
+    dotnet --list-runtimes | grep -F 'Microsoft.NETCore.App 8.0.33 [' >/dev/null
     test "$(readlink -f "$(command -v msdial)")" = /opt/msdial/MSDIALCUI
-    MSDIALCUI --help | grep -F 'MSDIAL Console Application 5.5.260817' >/dev/null
-    MSDIALCUI capabilities | grep -Fx 'lcms_alignment_qa_matrix' >/dev/null
-    grep -Fx 'upstream_commit=4432a58e605153bd82b469a30c6f14dd5e25e3f1' /opt/msdial/share/provenance/source.txt >/dev/null
+    MSDIALCUI --help | grep -F 'MSDIAL Console Application 5.5.261105' >/dev/null
+    MSDIALCUI template --help | grep -F -- '--ionmode' >/dev/null
+    grep -Fx 'upstream_commit=b0305d327c9b77816496c8bcc2bfdb7f259f6b97' /opt/msdial/share/provenance/source.txt >/dev/null
     test -s /opt/msdial/share/source/msdial-cli-input.patch
     test -s /opt/msdial/share/source/msdial-source.tar.gz
-    test -s /opt/msdial/share/notices/inventory.json
+    test -s /opt/msdial/share/notices/nuget/nuget-sources.json
     ;;
   resources)
     msdial-resources list | grep -F 'msp/MSMS-Pos-MetaboBASE' >/dev/null
     msdial-resources install --member msp/MSMS-Pos-MetaboBASE --dry-run | grep -F 'CC-BY-4.0' >/dev/null
     ;;
-  core|lcms|eic|errors)
+  core|lcms|eic|delta|errors)
     tmp=$(mktemp -d /tmp/taf-msdial-smoke.XXXXXX)
     cleanup() {
         rc=$?
@@ -48,7 +50,8 @@ case "$mode" in
       lcms)
         mkdir "$tmp/input" "$tmp/out"
         cp "$data"/synthetic/*.mzML "$tmp/input/"
-        MSDIALCUI lcms -i "$tmp/input" -o "$tmp/out" -m "$data/lcms-method.txt" -p >"$tmp/run.log" 2>&1
+        cp "$data/lcms-method.txt" "$tmp/lcms-method.txt"
+        MSDIALCUI lcms -i "$tmp/input" -o "$tmp/out" -m "$tmp/lcms-method.txt" -p >"$tmp/run.log" 2>&1
         python3 - "$tmp" <<'PY'
 import csv, pathlib, sys
 root=pathlib.Path(sys.argv[1])
@@ -72,6 +75,9 @@ assert all(float(r['TargetMz'])==200 for r in rows)
 assert max(float(r['Intensity']) for r in rows)>100000
 PY
         ;;
+      delta)
+        python3 "$data/check-delta.py" "$tmp/delta" >"$tmp/delta.log" 2>&1
+        ;;
       errors)
         if MSDIALCUI msn -i "$tmp/absent.msp" -o "$tmp/out" -m "$data/method.txt" >"$tmp/error.log" 2>&1; then exit 1; else rc=$?; fi
         test "$rc" -eq 1
@@ -81,5 +87,5 @@ PY
         ;;
     esac
     ;;
-  *) echo 'usage: msdial-smoke {identity|resources|core|lcms|eic|errors}' >&2; exit 64;;
+  *) echo 'usage: msdial-smoke {identity|resources|core|lcms|eic|delta|errors}' >&2; exit 64;;
 esac

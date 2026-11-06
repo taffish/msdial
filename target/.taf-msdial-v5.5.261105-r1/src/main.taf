@@ -39,7 +39,7 @@ fi
 # End host-only selection. Resolve a valid root alias, but validate every internal path in the image.
 if test -n "$taf_msdial_data"; then
 if
-<container:ghcr.io/taffish/msdial:5.5.260817-r1$@[docker/podman: --platform linux/amd64][docker: --user=$(id -u):$(id -g)][podman: --userns=keep-id --user=$(id -u):$(id -g)][docker/podman: --volume=$taf_msdial_data:/opt/taffish/databases/msdial:ro][apptainer: --bind=$taf_msdial_data:/opt/taffish/databases/msdial:ro]>
+<container:ghcr.io/taffish/msdial:5.5.261105-r1$@[docker/podman: --platform linux/amd64][docker: --user=$(id -u):$(id -g)][podman: --userns=keep-id --user=$(id -u):$(id -g)][docker/podman: --volume=$taf_msdial_data:/opt/taffish/databases/msdial:ro][apptainer: --bind=$taf_msdial_data:/opt/taffish/databases/msdial:ro]>
 msdial-resources verify-root
 <shell>
 then :; else
@@ -47,5 +47,5 @@ then :; else
 fi
 fi
 
-<taf-app:container:ghcr.io/taffish/msdial:5.5.260817-r1$@[docker/podman: --platform linux/amd64][docker: --user=$(id -u):$(id -g)][podman: --userns=keep-id --user=$(id -u):$(id -g)][docker/podman: $(if test -n "$taf_msdial_install"; then printf -- '--volume=%s:/library-install' "$taf_msdial_install"; fi) $(if test -n "$taf_msdial_data"; then printf -- '--volume=%s:/opt/taffish/databases/msdial:ro' "$taf_msdial_data"; fi)][apptainer: $(if test -n "$taf_msdial_install"; then printf -- '--bind=%s:/library-install' "$taf_msdial_install"; fi) $(if test -n "$taf_msdial_data"; then printf -- '--bind=%s:/opt/taffish/databases/msdial:ro' "$taf_msdial_data"; fi)]>
+<taf-app:container:ghcr.io/taffish/msdial:5.5.261105-r1$@[docker/podman: --platform linux/amd64][docker: --user=$(id -u):$(id -g)][podman: --userns=keep-id --user=$(id -u):$(id -g)][docker/podman: $(if test -n "$taf_msdial_install"; then printf -- '--volume=%s:/library-install' "$taf_msdial_install"; fi) $(if test -n "$taf_msdial_data"; then printf -- '--volume=%s:/opt/taffish/databases/msdial:ro' "$taf_msdial_data"; fi)][apptainer: $(if test -n "$taf_msdial_install"; then printf -- '--bind=%s:/library-install' "$taf_msdial_install"; fi) $(if test -n "$taf_msdial_data"; then printf -- '--bind=%s:/opt/taffish/databases/msdial:ro' "$taf_msdial_data"; fi)]>
 MSDIALCUI ::*ARGV*::

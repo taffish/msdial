@@ -1,6 +1,8 @@
 #!/usr/bin/python3
 """Explicit fixed-member installation. No scientific selection or implicit downloads."""
 import argparse
+from contextlib import ExitStack, contextmanager
+import ctypes
 import fcntl
 import hashlib
 import json
@@ -18,6 +20,61 @@ import urllib.request
 CATALOG = Path('/opt/msdial/share/resources.json')
 SCHEMA = 'taffish.msdial.resources.v1'
 MOUNT = Path('/opt/taffish/databases/msdial')
+SIGNALS = {signal.SIGINT, signal.SIGTERM, signal.SIGHUP}
+DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+
+@contextmanager
+def deferred_signals():
+    old = signal.pthread_sigmask(signal.SIG_BLOCK, SIGNALS)
+    try:
+        yield
+    finally:
+        signal.pthread_sigmask(signal.SIG_SETMASK, old)
+
+def same_entry(parent, name, fd):
+    try:
+        seen = os.stat(name, dir_fd=parent, follow_symlinks=False)
+    except FileNotFoundError:
+        return False
+    return os.path.samestat(seen, os.fstat(fd))
+
+def publish_new(source_fd, source, dest_fd, dest):
+    # Linux atomic no-replace: an empty directory or link racing our check
+    # must not be replaced. An unsupported filesystem fails closed.
+    rename = ctypes.CDLL(None, use_errno=True).renameat2
+    if rename(source_fd, os.fsencode(source), dest_fd, os.fsencode(dest), 1):
+        err = ctypes.get_errno()
+        raise OSError(err, os.strerror(err), dest)
+
+def put_json(stream, obj):
+    stream.write((json.dumps(obj, indent=2, sort_keys=True)+'\n').encode('utf-8'))
+
+class Transaction:
+    """Only unlink entries created by us, through pinned Linux directory fds."""
+    def __init__(self, stack):
+        self.stack, self.files = stack, []
+        self.stage = None
+
+    def pin(self, fd):
+        self.stack.callback(os.close, fd)
+        return fd
+
+    def file(self, parent, name):
+        with deferred_signals():
+            fd = self.pin(os.open(name, os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW, 0o600, dir_fd=parent))
+            self.files.append((parent, name, fd))
+        return fd
+
+    def cleanup(self):
+        # No recursive removal. A replaced name, moved stage or unrelated
+        # entry belongs to the operator; preserve it for diagnosis.
+        for parent, name, fd in reversed(self.files):
+            require(same_entry(parent, name, fd), 'transaction entry changed; retained: '+name)
+            os.unlink(name, dir_fd=parent)
+        if self.stage:
+            parent, name, fd = self.stage
+            require(same_entry(parent, name, fd), 'staging entry changed; retained: '+name)
+            os.rmdir(name, dir_fd=parent)
 
 def require(ok, message):
     if not ok:
@@ -48,14 +105,6 @@ def digest(path, algorithm='sha256'):
         for block in iter(lambda: stream.read(1024*1024), b''):
             h.update(block)
     return h.hexdigest()
-
-def write_json(path, obj):
-    with path.open('x', encoding='utf-8') as out:
-        json.dump(obj, out, indent=2, sort_keys=True)
-        out.write('\n')
-        out.flush()
-        os.fsync(out.fileno())
-    path.chmod(0o644)
 
 def read_json(path):
     regular(path)
@@ -117,7 +166,7 @@ def verify_member(root, item, catalog_sha):
     require(digest(data) == manifest['sha256'] and (target/'READY').read_text().strip() == manifest['sha256'], 'resource receipt mismatch: '+item['id'])
     return data
 
-def verify_root(root, c, members, sha):
+def verify_root(root, c, members, sha, *, preparing=False):
     validate_root(root, root_identity(c,sha))
     allowed = {'ROOT.json','members','.cache','.staging','.install.lock'}
     require({p.name for p in root.iterdir()} <= allowed, 'unexpected root inventory')
@@ -126,6 +175,10 @@ def verify_root(root, c, members, sha):
             directory(root/name)  # Do not list private cache/staging as an ordinary reader.
     if lexists(root/'.install.lock'):
         regular(root/'.install.lock')
+    # Only an explicit installer may resume after the marker was committed but
+    # before the first member was published. Never relax checks on present data.
+    if preparing and not lexists(root/'members'):
+        return 0
     directory(root/'members')
     count = 0
     for family in (root/'members').iterdir():
@@ -136,7 +189,7 @@ def verify_root(root, c, members, sha):
             require(member in members, 'unknown resource member: '+member)
             verify_member(root,members[member],sha)
             count += 1
-    require(count > 0, 'no complete installed members')
+    require(preparing or count > 0, 'no complete installed members')
     return count
 
 def preflight_space(root, cache, item, reserve):
@@ -225,68 +278,75 @@ def obtain(item, cache, source_dir):
 
 def install(args, c, item, catalog_sha):
     root = directory(args.root, create=True)
-    lock = root/'.install.lock'
+    if not lexists(root/'ROOT.json'):
+        require(all(p.name == '.install.lock' for p in root.iterdir()), 'refusing to adopt a nonempty unmarked root')
     flags = os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW
-    fd = os.open(lock,flags,0o600)
-    stage = None
-    try:
-        require(stat.S_ISREG(os.fstat(fd).st_mode) and os.fstat(fd).st_nlink == 1, 'invalid lock')
-        fcntl.flock(fd,fcntl.LOCK_EX | fcntl.LOCK_NB)
-        identity = root_identity(c,catalog_sha)
-        marker = root/'ROOT.json'
-        if lexists(marker):
-            validate_root(root,identity)
-        else:
-            require(all(p.name == '.install.lock' for p in root.iterdir()), 'refusing to adopt a nonempty unmarked root')
-            # Publish only a fully written root marker; incomplete stage data is not discovery-ready.
-            temp = root/('.root-'+str(os.getpid())+'.json')
-            try:
-                write_json(temp,identity)
-                os.rename(temp,marker)
-                sync_dir(root)
-            finally:
-                if lexists(temp):
-                    temp.unlink()
-        target = member_path(root,item)
-        if lexists(target):
-            verify_member(root,item,catalog_sha)
-            print('already installed: '+str(target/item['file']))
-            return
-        parent = directory(target.parent,create=True)
-        cache = directory(args.cache or root/'.cache',create=True,mode=0o700)
-        require(cache.stat().st_uid == os.geteuid() and stat.S_IMODE(cache.stat().st_mode) == 0o700, 'cache must be owned/private 0700')
-        preflight_space(root,cache,item,args.reserve_bytes)
-        blob = obtain(item,cache,args.source_dir)
-        staging = directory(root/'.staging',create=True,mode=0o700)
-        require(staging.stat().st_uid == os.geteuid() and stat.S_IMODE(staging.stat().st_mode) == 0o700, 'staging root must be owned/private 0700')
-        # Only this exact mkdtemp result is ever removed; an old member is never renamed/deleted.
-        oldmask = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGINT,signal.SIGTERM,signal.SIGHUP})
+    with ExitStack() as stack:
+        txn = Transaction(stack)
+        rootfd = txn.pin(os.open(root, DIR_FLAGS))
+        fd = txn.pin(os.open('.install.lock', flags, 0o600, dir_fd=rootfd))
+        # Run cleanup before ExitStack closes any of the handles it relies on.
         try:
-            stage = Path(tempfile.mkdtemp(prefix='member-',dir=staging))
+            return install_locked(args,c,item,catalog_sha,root,rootfd,fd,txn)
         finally:
-            signal.pthread_sigmask(signal.SIG_SETMASK,oldmask)
-        shutil.copyfile(blob,stage/item['file'])
-        with (stage/item['file']).open('rb') as payload:
-            os.fsync(payload.fileno())
-        (stage/item['file']).chmod(0o644)
-        sha = digest(stage/item['file'])
-        write_json(stage/'MANIFEST.json',dict(schema=SCHEMA,catalog_sha256=catalog_sha,member=item,sha256=sha))
-        with (stage/'READY').open('x') as out:
-            out.write(sha+'\n'); out.flush(); os.fsync(out.fileno())
-        (stage/'READY').chmod(0o644)
-        stage.chmod(0o755)
-        sync_dir(stage)
-        require(not lexists(target), 'destination appeared; refusing replacement')
-        os.rename(stage,target)
-        stage = None
-        sync_dir(parent)
-        verify_member(root,item,catalog_sha)
-        print('installed: '+str(target/item['file']))
-    finally:
-        if stage is not None and lexists(stage):
-            require(stat.S_ISDIR(stage.lstat().st_mode), 'refusing unsafe stage cleanup')
-            shutil.rmtree(stage)
-        os.close(fd)
+            with deferred_signals():
+                txn.cleanup()
+
+def install_locked(args, c, item, catalog_sha, root, rootfd, fd, txn):
+    require(stat.S_ISREG(os.fstat(fd).st_mode) and os.fstat(fd).st_nlink == 1, 'invalid lock')
+    fcntl.flock(fd,fcntl.LOCK_EX | fcntl.LOCK_NB)
+    identity = root_identity(c,catalog_sha)
+    marker = root/'ROOT.json'
+    if lexists(marker):
+        verify_root(root,c,{entry['id']:entry for entry in c['members']},catalog_sha,preparing=True)
+    else:
+        require(all(p.name == '.install.lock' for p in root.iterdir()), 'refusing to adopt a nonempty unmarked root')
+        # Publish only a fully written root marker; incomplete stage data is not discovery-ready.
+        temp = '.root-'+os.urandom(12).hex()+'.json'
+        with os.fdopen(txn.file(rootfd,temp),'wb',closefd=False) as out:
+            put_json(out,identity)
+            out.flush(); os.fchmod(out.fileno(),0o644); os.fsync(out.fileno())
+        with deferred_signals():
+            publish_new(rootfd,temp,rootfd,marker.name)
+            txn.files.clear()
+        os.fsync(rootfd)
+    target = member_path(root,item)
+    if lexists(target):
+        print('already installed: '+str(target/item['file']))
+        return
+    parent = directory(target.parent,create=True)
+    cache = directory(args.cache or root/'.cache',create=True,mode=0o700)
+    require(cache.stat().st_uid == os.geteuid() and stat.S_IMODE(cache.stat().st_mode) == 0o700, 'cache must be owned/private 0700')
+    preflight_space(root,cache,item,args.reserve_bytes)
+    blob = obtain(item,cache,args.source_dir)
+    staging = directory(root/'.staging',create=True,mode=0o700)
+    require(staging.stat().st_uid == os.geteuid() and stat.S_IMODE(staging.stat().st_mode) == 0o700, 'staging root must be owned/private 0700')
+    stageparent = txn.pin(os.open('.staging',DIR_FLAGS,dir_fd=rootfd))
+    destfd = txn.pin(os.open(parent,DIR_FLAGS))
+    with deferred_signals():
+        stage = Path(tempfile.mkdtemp(prefix='member-',dir=f'/proc/self/fd/{stageparent}')).name
+        stagefd = txn.pin(os.open(stage,DIR_FLAGS,dir_fd=stageparent))
+        txn.stage = (stageparent,stage,stagefd)
+    with os.fdopen(txn.file(stagefd,item['file']),'w+b',closefd=False) as out, blob.open('rb') as source:
+        shutil.copyfileobj(source,out)
+        out.flush(); os.fchmod(out.fileno(),0o644); os.fsync(out.fileno()); out.seek(0)
+        sha = hashlib.file_digest(out,'sha256').hexdigest()
+        out.seek(0)
+        require(os.fstat(out.fileno()).st_size == item['size'] and hashlib.file_digest(out,'md5').hexdigest() == item['md5'], 'staged payload checksum mismatch')
+    with os.fdopen(txn.file(stagefd,'MANIFEST.json'),'wb',closefd=False) as out:
+        put_json(out,dict(schema=SCHEMA,catalog_sha256=catalog_sha,member=item,sha256=sha))
+        out.flush(); os.fchmod(out.fileno(),0o644); os.fsync(out.fileno())
+    with os.fdopen(txn.file(stagefd,'READY'),'wb',closefd=False) as out:
+        out.write((sha+'\n').encode('ascii')); out.flush(); os.fchmod(out.fileno(),0o644); os.fsync(out.fileno())
+    os.fchmod(stagefd,0o755); os.fsync(stagefd)
+    require(same_entry(rootfd,'.staging',stageparent) and same_entry(stageparent,stage,stagefd), 'staging location changed; refusing publication')
+    require(os.path.samestat(os.stat(parent,follow_symlinks=False),os.fstat(destfd)), 'destination parent changed')
+    with deferred_signals():
+        publish_new(stageparent,stage,destfd,target.name)
+        txn.files.clear(); txn.stage = None
+    os.fsync(destfd)
+    verify_member(root,item,catalog_sha)
+    print('installed: '+str(target/item['file']))
 
 def main():
     parser = argparse.ArgumentParser(description='Install explicit immutable MS-DIAL library members; never downloads the entire catalog by default.')
@@ -317,8 +377,9 @@ def main():
     if args.action == 'install':
         install(args,c,item,sha)
     else:
-        validate_root(args.root,root_identity(c,sha))
-        path = verify_member(args.root,item,sha)
+        verify_root(args.root,c,members,sha)
+        path = member_path(args.root,item)/item['file']
+        regular(path)
         print(path if args.action == 'path' else 'verified: '+str(path))
 
 def interrupted(signum, frame):

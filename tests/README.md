@@ -7,7 +7,7 @@
 - `discovery-check.py`：将 `src/main.taf` 的原发现逻辑拷贝到私有测试脚本，只替换两处
   系统路径前缀，验证个人、HOME、两个 site 根、override、关闭开关和无静默 fallback。
   这是隔离等效契约，不冒称已往宿主机 `/usr/local/share` 或 `/opt/taffish` 安装资源。
-- `resource-boundary-check.py`：源码等效单测精确注入根 marker 写入期 INT 和 mkdtemp
+- `resource-boundary-check.py`：源码等效单测精确注入根 marker 写入期 INT、staging 父目录替换与 mkdtemp
   返回前 TERM，验证清理注册窗口、恢复与幂等；与真实 wrapper 子进程测试分层记录。
 - `resource-wrapper-check.py`：真实 wrapper 检查有效根软链接、坏/重复 JSON、截断及
   等长损坏、错误成员/READY、未知 inventory、内部软链接和恢复；并调用
@@ -22,5 +22,5 @@
   app Git，不下载完整大型脂质库，也不默认整个 family。
 - 最终 exact manifest 门仍以当前 `taffish.toml` 原文为准：每个探针独立 fresh/offline，
   D/P normal 与 readonly、同候选 OCI 的真实 SIF。Wrapper 持久输出和实际 bind 另验。
-- 本轮证据：Hub 的 `docs-for-codex/app-update-evidence/msdial-5.5.260817-r1-20261017.Fn2GAK/`。
+- 本轮证据：Hub 的 `docs-for-codex/app-update-evidence/msdial-5.5.261105-r1-20261106.HidGJ4/`。
   首次失败和修正后的结果均保留，不把脚本错误/环境失败记录删除后宣称从未失败。

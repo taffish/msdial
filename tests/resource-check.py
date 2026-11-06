@@ -29,6 +29,15 @@ with (root/'.install.lock').open('r+') as lock:
     run('concurrent-lock',cmd(root,B),False)
 assert before==snapshot(root/'members')
 run('lock-released',cmd(root))
+# A corrupt sibling must block both installation and reuse, including direct
+# helper calls with auto-discovery disabled. Keep the bad file for diagnosis.
+ready=root/'members'/A/'READY'; previous=ready.read_bytes()
+ready.write_bytes(b'corrupt receipt\n')
+bad=snapshot(root/'members')
+for name,argv in [('add',cmd(root,B)),('reuse',cmd(root)),('path',['msdial-resources','path','--root',str(root),'--member',A])]:
+    assert 'resource receipt mismatch' in run('corrupt-library-'+name,argv,False)
+    assert snapshot(root/'members')==bad and not (root/'members'/B).exists()
+ready.write_bytes(previous);assert snapshot(root/'members')==before
 run('second-member',cmd(root,B)); assert len(list((root/'members/msp').iterdir()))==2
 assert all(snapshot(root/'members')[k]==v for k,v in before.items())
 for label,size in [('zero-partial',0),('prefix-partial',99)]:
@@ -41,9 +50,14 @@ for label,kind in [('bad-prefix','bad'),('dangling-partial','symlink'),('hardlin
     cache=base/(label+'-cache');cache.mkdir(mode=0o700); part=cache/(items[A]['md5']+'.part')
     if kind=='bad':part.write_bytes(b'wrong')
     elif kind=='symlink':part.symlink_to(base/'absent')
-    else: os.link(sources/items[A]['file'],part)
+    else:
+        # Create both names on the test volume; the original may be a distinct
+        # read-only filesystem. Never change the link count of a real input.
+        sentinel=cache/'unrelated';sentinel.write_bytes(b'must survive')
+        os.link(sentinel,part)
     run(label,cmd(base/label)+['--cache',str(cache)],False)
     assert os.path.lexists(part)
+    if kind=='hardlink':assert sentinel.read_bytes()==b'must survive' and os.path.samefile(sentinel,part)
     run(label+'-recovery',cmd(base/label)+['--cache',str(base/(label+'-new-cache'))])
 old=snapshot(root/'members'); broken=base/'broken-root';broken.symlink_to(base/'missing-root')
 run('dangling-root',cmd(broken),False); assert broken.is_symlink()

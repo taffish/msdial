@@ -12,11 +12,11 @@ def args(root):return argparse.Namespace(root=root,cache=None,source_dir=a.sourc
 for phase,sig in [('root-marker',signal.SIGINT),('mkdtemp-return',signal.SIGTERM)]:
     root=out/phase
     if phase=='root-marker':
-        orig=m.write_json
-        def injected(path,obj):
-            orig(path,obj)
-            if path.name.startswith('.root-'):os.kill(os.getpid(),sig)
-        point=patch.object(m,'write_json',injected)
+        orig=m.put_json
+        def injected(stream,obj):
+            orig(stream,obj)
+            if 'identity' in obj:os.kill(os.getpid(),sig)
+        point=patch.object(m,'put_json',injected)
     else:
         orig=m.tempfile.mkdtemp
         def injected(*args,**kwargs):
@@ -31,4 +31,20 @@ for phase,sig in [('root-marker',signal.SIGINT),('mkdtemp-return',signal.SIGTERM
     assert not (root/'members'/item['id']).exists()
     m.install(args(root),c,item,sha);m.install(args(root),c,item,sha)
     rows.append(dict(phase=phase,signal=int(sig),cleanup=True,recovery=True,idempotent=True))
+root=out/'stage-parent-swap'
+outside=out/'external';outside.mkdir();(outside/'sentinel').write_text('preserve')
+orig=m.shutil.copyfileobj
+def swap(source,dest):
+    orig(source,dest)
+    (root/'.staging').rename(root/'.staging-saved')
+    (root/'.staging').symlink_to(outside, target_is_directory=True)
+with patch.object(m.shutil,'copyfileobj',swap):
+    try:m.install(args(root),c,item,sha)
+    except ValueError as error:assert 'staging location changed' in str(error)
+    else:raise AssertionError('replaced staging parent accepted')
+assert list(outside.iterdir())==[outside/'sentinel'] and (outside/'sentinel').read_text()=='preserve'
+assert not list((root/'.staging-saved').iterdir())
+(root/'.staging').unlink();(root/'.staging-saved').rename(root/'.staging')
+m.install(args(root),c,item,sha);m.install(args(root),c,item,sha)
+rows.append(dict(phase='stage-parent-swap',external_untouched=True,recovery=True,idempotent=True))
 (out/'receipt.json').write_text(json.dumps(rows,indent=2));print('PASS precise boundary faults',len(rows))

@@ -6,11 +6,11 @@ p=argparse.ArgumentParser()
 for name in ('app','out','sources','core','backend'):p.add_argument('--'+name,required=True)
 p.add_argument('--sif');a=p.parse_args()
 app=Path(a.app).resolve();out=Path(a.out).resolve();out.mkdir(mode=0o700)
-wrapper=app/'target/taf-msdial-v5.5.260817-r1';rows=[]
+wrapper=app/'target/taf-msdial-v5.5.261105-r1';rows=[]
 env=dict(os.environ,TAFFISH=a.core,TAF_HISTORY_MODE='off',TAFFISH_USER_HOME=str(out/'user'),TAFFISH_SYSTEM_HOME=str(out/'system'),XDG_DATA_HOME=str(out/'xdg'),TAFFISH_CONTAINER_BACKEND=a.backend,TAFFISH_DOCKER_RUN_ARGS='--network none',TAFFISH_PODMAN_RUN_ARGS='--network none',TAFFISH_APPTAINER_RUN_ARGS='--net --network none --no-mount bind-paths')
 if a.sif:
     cache=out/'user/images/sif';cache.mkdir(parents=True)
-    (cache/'ghcr.io_taffish_msdial_5.5.260817-r1.sif').symlink_to(Path(a.sif).resolve())
+    (cache/'ghcr.io_taffish_msdial_5.5.261105-r1.sif').symlink_to(Path(a.sif).resolve())
 for name in ('resource-contract-check.py','resource-boundary-check.py'):shutil.copy2(app/'tests'/name,out/name)
 shutil.copytree(a.sources,out/'sources')
 (out/'environment.py').write_text('import os\nassert os.environ["TAFFISH_ENV"]=="TAFFISH"\nassert os.environ["TAFFISH_NAME"]=="msdial"\nprint("environment-PASS")\n')
@@ -35,7 +35,7 @@ def invalid(label,path,data):
     saved=path.read_bytes();path.write_bytes(data)
     try:run(label,['--','--version'],rc=64,contains='failed full integrity')
     finally:path.write_bytes(saved)
-run('valid-root',['--','--version'],contains='5.5.260817')
+run('valid-root',['--','--version'],contains='5.5.261105')
 alias=out/'alias';alias.symlink_to(root,target_is_directory=True)
 run('valid-root-alias',['msdial-resources','verify-root'],{'TAFFISH_MSDIAL_LIBRARY_PATH':str(alias)},contains='verified root: 1 members')
 invalid('truncated-payload',payload,b'x')

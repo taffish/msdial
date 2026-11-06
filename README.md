@@ -1,119 +1,55 @@
 # msdial
 
-MS-DIAL 5.5.260817-r1 for TAFFISH, built from the stable official source.
-
-- Command: `taf-msdial`; kind: `tool`.
-- Packaging: Apache-2.0; upstream source: LGPL-3.0.
-- Upstream: https://github.com/systemsomicslab/MsdialWorkbench
-- Native platform: `linux/amd64`. No native `linux/arm64` image is claimed.
+MS-DIAL 5.5.261105-r1 for TAFFISH. Command: `taf-msdial` (tool); native platform: `linux/amd64`.
 
 ## What This App Packages
 
-The official Linux console project, built as self-contained .NET 8 with upstream's
-`Release vendor unsupported` configuration. It retains the upstream analysis
-algorithms and source-distributable raw reader. It does not reimplement MS-DIAL.
-
-The pinned stable tag is `MSDIAL-v5.5.260817`, commit
-`4432a58e605153bd82b469a30c6f14dd5e25e3f1`. Source archive SHA256:
-`16bc0d9c2973b3e2ceb39ba1934e605785f69658db7cacb88d4ca5e869141da9`.
-The newer `5.5.260820` tag is not this candidate; it was marked prerelease when
-this release was prepared.
-
-Two narrowly scoped CLI corrections are carried in
-`docker/msdial-cli-input.patch`: the MSN input validator uses its actual string
-option type, and a successful legacy MSN call is mapped to process status zero.
-The unmodified validator aborted with an invalid cast; legacy success returned
-one. Exceptions remain failures. Only `MainProcess.cs` command plumbing is
-patched; molecular networking and other analysis implementations are unchanged.
-The exact original source, patch, build recipe and resolved dependency metadata
-are included in the image.
+An offline-capable Linux console for MS-DIAL, using the [official stable release](https://github.com/systemsomicslab/MsdialWorkbench/releases/tag/MSDIAL-v5.5.261105). Its scientific libraries, original native apphost, SQLite and vendor-unsupported raw reader (1.3.9725.142) come directly from the official Linux ZIP. Their SHA256 inventory is included. Only the command dispatcher, `MSDIALCUI.dll`, is rebuilt from the matching source with the existing MSN command-line correction: validate the string input path and return zero on successful legacy calls. Unmodified upstream aborts on a valid MSP before reading it. Failure is not converted to success. No analysis algorithm or version string is patched.
 
 ## Scope
 
-Available console commands include `gcms`, `lcms`, `lcimms`, `dims`, `imms`,
-`msn`, `eic`, `imagegen` and `capabilities`. The public reader configuration
-supports mzML, CDF/netCDF and ABF according to upstream; this release's raw-data
-functional fixture is synthetic mzML. Not every format, instrument or analysis
-mode has been scientifically validated.
+The console provides `gcms`, `lcms`, `lcimms`, `dims`, `imms`, `msn`, `eic`, `rtcorrection`, `normalize`, `imagegen` and `template`. The former `capabilities` command was removed upstream; use `--help` and the relevant method template. Version output now has two lines: release version and source commit. The shipped public reader is intended for mzML, CDF/netCDF and ABF; proprietary readers are not bundled. Synthetic mzML/MSP regression does not validate every instrument or format.
 
-The official GUI was checked separately: it is a Windows WPF desktop project,
-not a Linux/browser application hidden behind an optional dependency. Use the
-official Windows application for interactive project viewing. No GUI server,
-browser port, GPU service, noVNC or substitute report is added here. `imagegen`
-exports imaging data; it does not start a graphical interface. MS-FINDER and
-MRMPROBS are distinct upstream products, not missing console entry points.
-
-Proprietary vendor raw readers are excluded by the upstream source-distributable
-build configuration. Convert proprietary acquisition data to a supported open
-format using an appropriate, separately licensed tool.
+The [Windows WPF desktop application](https://github.com/systemsomicslab/MsdialWorkbench/releases/tag/MSDIAL-v5.5.261105) is separate. [MS-DIAL Interactive](https://github.com/systemsomicslab/msdial-interactive-app) is a separate workflow service that calls the console, not a component the console starts. Neither is installed; no Web server, port, MCP service, GPU or substitute GUI is needed. `imagegen` exports data.
 
 ## Container Contents
 
-- `MSDIALCUI` and `msdial`: the same upstream console.
-- `msdial-resources`: explicit, fixed-member spectral/lipid library management.
-- `msdial-smoke`: small independent offline packaging probes.
-- Self-contained .NET 8.0.32, SQLite native x64 library, managed dependencies,
-  built-in isotope/chemical data, Python 3 and ordinary shell utilities.
-- `/opt/msdial/share/source`: original source archive, LGPL and third-party
-  notices, patch, Dockerfile and NuGet source mapping.
-- `/opt/msdial/share/notices`: resolved NuGet inventory, package metadata,
-  bundled licenses/notices and .NET runtime notices.
-- `/opt/msdial/share/provenance`: upstream identity and Debian package list.
-
-The SDK, compiler, NuGet cache, build source tree, Windows native libraries,
-debugger auxiliaries and development XML are not retained in the runtime stage.
-The compressed original source is intentionally retained for source availability,
-not treated as disposable cache.
+- `MSDIALCUI` and `msdial`: the same upstream console with the corrected dispatcher.
+- `msdial-resources`: explicit installation, verification and path lookup for pinned libraries.
+- Microsoft .NET 8.0.33 (shared framework), Python 3, built-in MS-DIAL resources and small offline smoke fixtures. No SDK or package cache is installed in the final stage.
+- Fixed source commit `b0305d327c9b77816496c8bcc2bfdb7f259f6b97`. Source archive SHA256: `ff2e37b81a4e8158380b29379cc16534fee3f213679e9bbf1ccd2cc82f8a497b`. Official Linux ZIP SHA256: `ff677bf9ff5d2193f46422b0edaaa7ed00a68c139adc9d94fdbaaf0c44e4b011`.
+- `/opt/msdial/share/source` contains source, dispatcher patch, build script, NuGet configuration and Dockerfile. `share/provenance` contains original framework manifests, original/patched dispatcher hashes, individual unchanged release file hashes, dependency and system provenance. The upstream license and third-party notice ship at `/opt/msdial`; supplemental texts and exact NuGet identities are under `share/notices`.
+- Compilation runs offline against the official assemblies rather than the older reader bundled inside the source tag. Original Common.dll supplies the release date and commit; no build clock is forged. The official ZIP's .NET 8.0.31 runtime is replaced by the pinned 8.0.33 framework, not layered on top of it.
 
 ## Usage
 
-After this candidate has been published and indexed, install the wrapper with
-`taf update` followed by `taf install taf-msdial`. Until then it is a local
-release candidate, not a claim that the public index already serves this version.
+After publication and indexing, run `taf update` and `taf install taf-msdial`.
 
 ```sh
-taf-msdial -- --help
 taf-msdial -- --version
-taf-msdial MSDIALCUI lcms --help
-
+taf-msdial -- --help
 mkdir -p analysis/input analysis/results
 cp raw-data/*.mzML analysis/input/
-taf-msdial MSDIALCUI lcms -i analysis/input -o analysis/results -m method.txt -p
-
+taf-msdial MSDIALCUI template lcms -o analysis/method.txt
+# Review the generated defaults; choose the right mode, settings and libraries.
+taf-msdial MSDIALCUI lcms -i analysis/input -o analysis/results -m analysis/method.txt -p
 taf-msdial MSDIALCUI msn -i spectra.msp -o network.edge -m msn-method.txt
 taf-msdial MSDIALCUI eic raw -i sample.mzML -o eic.csv --target 200 --target 0.01
 ```
 
-For EIC, an m/z and tolerance are a pair of repeated `--target` options.
-The upstream parser does not interpret `--target 200 0.01` equivalently.
-Consult subcommand help before using other exports.
+`template` writes to stdout unless given an output file and refuses to replace it unless `--force` is explicit. Other commands have their own overwrite policies. For EIC, supply each target m/z and tolerance as two separate `--target` flags.
 
 ## Command Mode
 
-Use `taf-msdial MSDIALCUI subcommand ...`: a bare `taf-msdial lcms ...` can be
-interpreted as the executable `lcms`. The wrapper's `--help`, `--version` and
-`--compile` describe TAFFISH; `-- --help` and `-- --version` reach MS-DIAL.
-
-For a single argument containing spaces, retain literal inner quotes:
-`-o "'network with spaces.edge'"`. Keep shell syntax separate from scientific
-parameters. Resource auto-bind roots have additional restrictions below.
+Specify the executable before subcommands (`taf-msdial MSDIALCUI lcms ...`, not `taf-msdial lcms ...`). Wrapper `--help`, `--version` and `--compile` are distinct from `-- --help` / `-- --version` for MS-DIAL. Preserve literal inner quotes for one argument with spaces: `taf-msdial MSDIALCUI template lcms -o "'method with spaces.txt'"`.
 
 ## Inputs and Outputs
 
-| Input | Meaning | Boundary |
-| --- | --- | --- |
-| Raw-data directory | Samples for the selected analysis mode | Use a dedicated writable copy; upstream writes intermediates beside input files |
-| Method file | Colon-delimited MS-DIAL settings | Scientific thresholds and library choice remain explicit |
-| MSP | Spectra for molecular networking or annotation | Reference choice and scores are study-specific |
-| LBM2 | Optional lipid library | Select explicitly through the method |
-| Project | MS-DIAL project/export input | Treat serialized project files as trusted local input |
+Use writable copies: peak/spectrum tables are written in the results directory, intermediates beside the raw input and a key audit beside the method. With `-p`, retain both the project and associated data/files. `normalize` needs an **aligned** saved `.mddata` and a standards table; it exports separate raw and normalized matrices. `rtcorrection` takes a raw-data directory and anchor text library and exports a trace CSV. The console also accepts user-provided predicted MSPs; classify them explicitly with `library_kind` in the annotator settings. They are project inputs, not a downloaded model or a substitute for acquired observations.
 
-LC-MS writes peak tables (`.mdpeak`), spectra (`.mdmsp`) and, with `-p`,
-a project (`.mdproject`); analysis intermediates such as `.pai2` occur beside
-raw input copies. MSN writes edge tables; EIC writes CSV/JSON as selected by its
-subcommand. Existing-output behavior follows upstream options, not a universal
-wrapper `--force`. Keep original raw files immutable and archive the method,
-resource identity and logs alongside results.
+The `Exclude mass list` method key applies in modes whose peak spotting supports it (not DIMS). For example, `Exclude mass list: 200 0.05` excludes m/z 200 with that tolerance. Reanalysis can change results even when settings are unchanged: this release revises peak selection by annotation priority, restores library precedence and re-estimates adducts on identification-only reruns. Record the version/commit, method and library identities with your results.
+
+For predicted spectra, set `MSP annotator settings file path:` in the method to your annotator TSV. In its `msp_file_path` column, paths can be relative to that TSV; enter `predicted` explicitly in `library_kind` (not just in the filename). On a matched synthetic two-sample example, the exported QA rows marked only “In-silico matched” for the predicted library (annotation code 450), versus only “Reference matched” for the same spectra declared acquired. An unknown kind falls back to acquired with a warning: check spelling and the run log.
 
 ## Resources, Databases, and Platform
 
@@ -123,9 +59,7 @@ The catalog `zenodo-10951913-11399747` contains 57 explicitly selectable members
 52 MSP files from Zenodo record 10951913 and five LBM2 files from record 11399747.
 Catalog SHA256:
 `d809e3b3dabc54ae94a16cc728be5e5d0e6667b1e87221240b711e23a9ad87a2`.
-Individual files range from kilobytes to roughly 585 MB; `list` and `--dry-run`
-show exact size, immutable record URL, member ID, official MD5 and CC-BY-4.0
-attribution. The official MD5 is an upstream integrity identifier, not a claim
+Individual files range from kilobytes to roughly 585 MB; `list` shows member IDs, sizes and licenses; `install --dry-run` also shows the immutable URL, checksum and attribution. The official MD5 is an upstream integrity identifier, not a claim
 of cryptographic authenticity. Installation also records a local SHA256.
 
 A member is the independently verifiable/reusable unit. No library is selected
@@ -187,7 +121,7 @@ can use the quoted-argument form above. Manual binds are the fallback.
 Each root has an exact `ROOT.json`; each installed member has its original file,
 `MANIFEST.json` and SHA256 `READY` receipt. Installation uses an exclusive lock,
 a private download cache, size/checksum verification and a private staging
-directory, then atomically publishes only a new member.
+directory, then publishes only a new member using Linux atomic no-replace. Cleanup addresses only recorded entries through pinned directory handles.
 
 Re-run the same command after an interruption. Existing zero-byte and valid
 prefix partials can resume; an incompatible prefix, corrupt completed cache,
@@ -197,7 +131,7 @@ no overwrite/force mode: complete old members are never renamed or deleted
 during another member's installation. INT/TERM clean the current staging
 directory and preserve resumable partials. Uncatchable termination or power loss
 can leave private staging debris; inspect it rather than recursively deleting
-a shared root. A completed installation is fully verified and reused.
+a shared root. The installer checks every already-published member before adding or reusing one. A damaged sibling blocks installation as well as lookup. After inspection, restore the exact original bytes or prepare a separate root. No previous member is replaced.
 
 Before an invocation using automatic discovery, the wrapper runs the image's
 `msdial-resources verify-root` in a separate read-only resource mount. This
@@ -260,7 +194,7 @@ safe absolute paths. Do not expose installation credentials through run args.
 | --- | --- | --- | --- |
 | Linux amd64 console | Native | Native, rootless supported | Native x86-64 SIF |
 | Resource install/reuse | Explicit RW install, normal RO reuse | Same | Same |
-| ARM host execution | Requires configured amd64 emulation | Requires configured amd64 emulation | Unsupported here; use an x86-64 Linux host |
+| Host requirement | x86-64 Linux or configured amd64 emulation | Same | x86-64 Linux |
 | Windows WPF GUI | Not included; use official Windows GUI | Same | Same |
 
 The upstream SQLite.Core package currently supplies a Linux x64 native library,
@@ -270,56 +204,18 @@ help and tiny MSP checks, not timing-sensitive full analysis or GUI tests.
 
 ## Boundaries and Troubleshooting
 
-- The source mapping deliberately selects the RawDataHandler archive bundled
-  with the fixed upstream commit. It does not silently upgrade the reader.
-- Upstream NuGet dependencies include old MessagePack and related packages with
-  restore-time vulnerability warnings. They are preserved rather than upgraded
-  without compatibility evidence. Use trusted local projects/inputs; this is not
-  a public upload service or a security certification.
-- Fixed source SHA256 and base digests do not guarantee permanent rebuildability:
-  APT, NuGet, registries and source hosting can change availability/resolution.
-  Dockerfile comments identify these risks. A changed/withdrawn artifact requires
-  investigation and a newly validated immutable successor, not disabling hashes.
-- A missing proprietary reader is an intentional build boundary, not a reason
-  to download vendor DLLs automatically.
-- Permission errors beside raw files: copy samples into a writable analysis
-  directory; `-o` alone does not redirect every intermediate file.
-- MSN missing input must return a normal error, not an invalid-cast abort.
-- Resource root invalid: inspect it, verify the intended member, choose an
-  explicit valid root, or disable discovery for a manual bind.
+If an explicit online library install on a rootless Podman site fails **before the helper starts** with `pasta ... Couldn't open network namespace`, test the site's supported network configuration. Where installed, `TAFFISH_PODMAN_RUN_ARGS='--network=slirp4netns'` worked for that one online install without changing the default. An offline `--source-dir` install needs no network. Neither case requires host networking, additional privileges, or writable normal-use library mounts.
+
+Use trusted local inputs, especially serialized projects. MS-DIAL retains upstream dependency versions (including MessagePack 1.7.3.7); do not expose this CLI as a public upload service. No format-conversion license, instrument coverage or production scientific accuracy is implied. Base digests and asset hashes fix identity but do not guarantee permanent hosting or Debian mirror availability; the Dockerfile describes these drift boundaries.
 
 ## Testing
 
-Manifest smoke independently checks command existence, runtime identity,
-capabilities, a two-record MSP edge, synthetic two-sample LC-MS output, a
-61-row EIC and error/resource-plan paths. No real research dataset is used.
+The manifest runs independent offline checks for the console identity, two-record network, LC-MS peaks, EIC, exclusion list/template behavior, error propagation and resource planning. The supported platform is Linux amd64; the distributed SQLite library is x86-64, so an ARM host using amd64 emulation is not a native ARM build. The validation procedure separately exercises read-only roots, an actual SIF, the generated wrapper, outputs with spaces and administrator-once/ordinary-user library reuse. Representative complete library members are 6,702 and 51,393 bytes; not all 57 members or production instruments are downloaded or scientifically validated.
 
-Release validation covers native amd64 root-context build; fresh, offline exact
-manifest probes in Docker and Podman (normal and read-only root), and a real
-read-only Apptainer SIF derived from the same candidate OCI. Real wrappers
-separately check persistent outputs, argument quoting, resource install/binds,
-idempotence, interrupted recovery and preservation of old members.
-
-Representative **complete** official members (6,702 and 51,393 bytes) exercise
-the common fixed-member installer. Full 585-MB LBM2 and all 57 catalog members
-are not downloaded/analytically validated; listing them is not a claim that
-every scientific library/method combination passed. GUI checks are N/A for the
-Linux console with the documented Windows boundary, not a hidden failed GUI.
-
-See `release.md` and the maintainer evidence receipt for exact current
-validation status; a build or documentation change alone is not publication.
-This packaging smoke does not establish scientific accuracy on production data.
+Native `linux/amd64` Docker image size: 311,717,937 bytes (297.3 MiB; previous image 303,076,172 bytes). The executable, scientific libraries, notices and redistributable source under `/opt/msdial` occupy about 78 MiB. This is installed image size, not network transfer size. No SDK, NuGet cache, Web service or production spectral library is installed in the runtime image.
 
 ## License and Citation
 
-TAFFISH packaging is Apache-2.0. Upstream source is LGPL-3.0; the original
-source, patch and rebuild instructions are supplied with the image. Dependency
-libraries keep their own terms. Upstream's distributed binaries and public
-ASCII libraries have separate CC-BY-4.0 guidance; library records/receipts retain
-attribution and license metadata. Do not infer one license for every component.
+TAFFISH packaging: Apache-2.0. MS-DIAL source: LGPL-3.0; its authors designate their distributed assemblies and ASCII libraries CC-BY-4.0. The CLI is a modified build, not the unmodified authors' binary. Third-party software retains its own terms. See the [upstream license and attribution](https://systemsomicslab.github.io/compms/license/main.html), the original notices, and the fixed Zenodo record for each public member.
 
-Official licensing: https://systemsomicslab.github.io/compms/license/main.html
-
-Cite the applicable MS-DIAL publication and library sources, including Tsugawa
-et al., “A lipidome atlas in MS-DIAL 4”, Nature Biotechnology 38, 1159–1163
-(2020), DOI: https://doi.org/10.1038/s41587-020-0531-2, as appropriate to your use.
+Cite the applicable MS-DIAL publication and dataset creators. Tsugawa et al., *A lipidome atlas in MS-DIAL 4*, Nature Biotechnology (2020), [DOI: 10.1038/s41587-020-0531-2](https://doi.org/10.1038/s41587-020-0531-2).

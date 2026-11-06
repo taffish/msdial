@@ -1,0 +1,6 @@
+{
+  "artifact": "taf-msdial-v5.5.261105-r1",
+  "schema": "taffish.build/v1",
+  "source_sha256": "8bee165102e4562d3df2d00f34c491797e1117c899f89c190ea3e5295380e132",
+  "wrapper_sha256": "91be0ea72d956f65290f4e5e22839ef4365f40be1a4daf3e6b830059a74979d6"
+}

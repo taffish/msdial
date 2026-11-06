@@ -1,7 +1,7 @@
 [package]
 name = "msdial"
 kind = "tool"
-version = "5.5.260817"
+version = "5.5.261105"
 release = 1
 license = "Apache-2.0"
 main = "src/main.taf"
@@ -17,7 +17,7 @@ pipe = true
 command_mode = true
 
 [container]
-image = "ghcr.io/taffish/msdial:5.5.260817-r1"
+image = "ghcr.io/taffish/msdial:5.5.261105-r1"
 dockerfile = "docker/Dockerfile"
 build_platforms = "linux/amd64"
 
@@ -25,7 +25,7 @@ build_platforms = "linux/amd64"
 domain = "bio"
 categories = ["metabolomics", "lipidomics", "mass-spectrometry", "data-analysis", "molecular-networking"]
 keywords = ["MS-DIAL", "MSDIALCUI", "LC-MS", "GC-MS", "ion mobility", "mass spectrometry", "metabolomics", "lipidomics", "mzML", "netCDF", "ABF", "molecular networking"]
-description = "Source-built MS-DIAL 5.5.260817 Linux console with unchanged analysis algorithms, CLI compatibility fixes and explicit shared spectral-library installation."
+description = "MS-DIAL Linux console with official analysis libraries, a corrected MSN command dispatcher and optional shared spectral libraries."
 
 [upstream]
 name = "MS-DIAL"
@@ -34,10 +34,10 @@ repo = "systemsomicslab/MsdialWorkbench"
 homepage = "https://systemsomicslab.github.io/compms/msdial/main.html"
 manual = "https://systemsomicslab.github.io/mtbinfo.github.io/"
 repository = "https://github.com/systemsomicslab/MsdialWorkbench"
-release_url = "https://github.com/systemsomicslab/MsdialWorkbench/releases/tag/MSDIAL-v5.5.260817"
-downloads = "https://codeload.github.com/systemsomicslab/MsdialWorkbench/tar.gz/4432a58e605153bd82b469a30c6f14dd5e25e3f1"
-version = "5.5.260817"
-commit = "4432a58e605153bd82b469a30c6f14dd5e25e3f1"
+release_url = "https://github.com/systemsomicslab/MsdialWorkbench/releases/tag/MSDIAL-v5.5.261105"
+downloads = "https://github.com/systemsomicslab/MsdialWorkbench/releases/download/MSDIAL-v5.5.261105/MSDIAL.console.v5.5.261105-linux-net8.zip"
+version = "5.5.261105"
+commit = "b0305d327c9b77816496c8bcc2bfdb7f259f6b97"
 license = "LGPL-3.0"
 citation = "Tsugawa H, Ikeda K, Takahashi M, et al. A lipidome atlas in MS-DIAL 4. Nature Biotechnology 38, 1159-1163 (2020)."
 doi = "10.1038/s41587-020-0531-2"
@@ -48,4 +48,4 @@ strip_prefix = "MSDIAL-v"
 backend = "docker"
 timeout = 180
 exist = ["MSDIALCUI", "msdial", "msdial-smoke", "msdial-resources", "python3", "bash", "cp", "grep", "mktemp", "readlink", "rm"]
-test = ["msdial-smoke identity", "msdial-smoke core", "msdial-smoke lcms", "msdial-smoke eic", "msdial-smoke errors", "msdial-smoke resources"]
+test = ["msdial-smoke identity", "msdial-smoke core", "msdial-smoke lcms", "msdial-smoke eic", "msdial-smoke delta", "msdial-smoke errors", "msdial-smoke resources"]

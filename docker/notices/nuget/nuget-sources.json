@@ -1,0 +1,142 @@
+[
+  {
+    "id": "Accord/3.8.0",
+    "url": "https://api.nuget.org/v3-flatcontainer/accord/3.8.0/accord.3.8.0.nupkg",
+    "nupkg_sha256": "9bfe7d078c6feeee2727ebb0c4de6e03f9c44885d47624caa3bc3e5acb6fc6cf",
+    "release_nuget_content_hash": "sha512-7kJrB570dO5ELim+2KWQNozuvWO9/BuZfZspdFy36fcWPNF2CEccblLuILeUlI8QJYd2DlBy0bfK8BlCx/uayA==",
+    "official_runtime_files": [
+      {
+        "file": "Accord.dll",
+        "sha256": "6fc7ed6a7e60a666ded3284c1c5558624c2a9f7300cf8dcf76f698df5aad40f2"
+      }
+    ],
+    "notices": [
+      "Accord.nuspec"
+    ]
+  },
+  {
+    "id": "Accord.Math/3.8.0",
+    "url": "https://api.nuget.org/v3-flatcontainer/accord.math/3.8.0/accord.math.3.8.0.nupkg",
+    "nupkg_sha256": "84bcda0f7911ca49a7fed030c53fcf7b06880d94b02fbee913593fcd32690ee3",
+    "release_nuget_content_hash": "sha512-K3dzeQjDIrwRnoTRoMOoIbul2Uc0B8cnEtdrSlirmIo37C+jVkmYpJzme/z4Kg99XR2Vj5W5TTNlhjn+AKR+8A==",
+    "official_runtime_files": [
+      {
+        "file": "Accord.Math.Core.dll",
+        "sha256": "3ad9301323e612bcbc3edc2155d6054e1343051634e1ab9d7c5867a5d9ee2c73"
+      },
+      {
+        "file": "Accord.Math.dll",
+        "sha256": "4559a8cd0eb809272917c97ff628d4b3f88a29fb285d1d66cc145e3749e4eefc"
+      }
+    ],
+    "notices": [
+      "Accord.Math.nuspec"
+    ]
+  },
+  {
+    "id": "Accord.Statistics/3.8.0",
+    "url": "https://api.nuget.org/v3-flatcontainer/accord.statistics/3.8.0/accord.statistics.3.8.0.nupkg",
+    "nupkg_sha256": "5b54b873c4b33c24b25f2ae42c0ffafc3f5aea36359fd2e588d1fa2e0692b2cf",
+    "release_nuget_content_hash": "sha512-8WsmCE31Qdy3FmRvwtAY3F9/fJEi/6uyLQrhOvSI6pP6gpoaacmCrJRIphkGf2EB8gKHRWLAc4UXr1OOPHxkmQ==",
+    "official_runtime_files": [
+      {
+        "file": "Accord.Statistics.dll",
+        "sha256": "e3c360c7db58f689af68292aacfd189f0b1fccf769d2d54ba478d45b06a1979a"
+      }
+    ],
+    "notices": [
+      "Accord.Statistics.nuspec"
+    ]
+  },
+  {
+    "id": "MathNet.Numerics.Signed/4.9.0",
+    "url": "https://api.nuget.org/v3-flatcontainer/mathnet.numerics.signed/4.9.0/mathnet.numerics.signed.4.9.0.nupkg",
+    "nupkg_sha256": "42e05b3a563d603b1aee10b92a7a51a54e7e7eec7d375459946c79a857838f91",
+    "release_nuget_content_hash": "sha512-pvT1RwgoZdaKQmxVNowTjg7/57J7Ioua8xJ96G629xfwrFgsncML7NlAn41KxhTIA8u8Qoj6Fp47KxUn0Cna2Q==",
+    "official_runtime_files": [
+      {
+        "file": "MathNet.Numerics.dll",
+        "sha256": "66b765155c6f960b00455d84da77f5d8a56ce8580d47f1c13985336c0f96e471"
+      }
+    ],
+    "notices": [
+      "MathNet.Numerics.Signed.nuspec"
+    ]
+  },
+  {
+    "id": "MessagePack/1.7.3.7",
+    "url": "https://api.nuget.org/v3-flatcontainer/messagepack/1.7.3.7/messagepack.1.7.3.7.nupkg",
+    "nupkg_sha256": "59d624faffddb12c841a1da98e5154afa0449c7d04b1810f112bb31413a1ddf3",
+    "release_nuget_content_hash": "sha512-gyJ8m987yI1O7h4P2DS7YjOfOWqJ+WcvX/jST+vYxCt004FYRm6cHfCK20fa1ehpQhOwRIezVennku+pFWwtiw==",
+    "official_runtime_files": [
+      {
+        "file": "MessagePack.dll",
+        "sha256": "50b935e76d61e3de31af4ea414e9cdd48a4a696094f275aa340b81c68024f1ff"
+      }
+    ],
+    "notices": [
+      "MessagePack.nuspec"
+    ]
+  },
+  {
+    "id": "Newtonsoft.Json/13.0.3",
+    "url": "https://api.nuget.org/v3-flatcontainer/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg",
+    "nupkg_sha256": "872fc189e638ab1056555b03aaa38f68bcb54286e221aa646eb1129babf63c77",
+    "release_nuget_content_hash": "sha512-HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ==",
+    "official_runtime_files": [
+      {
+        "file": "Newtonsoft.Json.dll",
+        "sha256": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07"
+      }
+    ],
+    "notices": [
+      "LICENSE.md",
+      "Newtonsoft.Json.nuspec"
+    ]
+  },
+  {
+    "id": "System.CommandLine/2.0.8",
+    "url": "https://api.nuget.org/v3-flatcontainer/system.commandline/2.0.8/system.commandline.2.0.8.nupkg",
+    "nupkg_sha256": "e9dbf5767ec50813f2f5ffd8b275f96a17f37e30c5bc8622640a38d8168e8294",
+    "release_nuget_content_hash": "sha512-FbpgF8p/ClXnoXEWLjQB34kNh5rsLewEgIgLyVzLDucAOQ4cNs7ec9Cam7gdKPruSb6zp4Mx8htZGTL4/5PJPg==",
+    "official_runtime_files": [
+      {
+        "file": "System.CommandLine.dll",
+        "sha256": "b3cfb3ca790a19efa2ae73e47786bd272230f38eced1b84ca68b97dadcd8ea3c"
+      }
+    ],
+    "notices": [
+      "System.CommandLine.nuspec"
+    ]
+  },
+  {
+    "id": "System.Data.SQLite.Core/1.0.112.2",
+    "url": "https://api.nuget.org/v3-flatcontainer/system.data.sqlite.core/1.0.112.2/system.data.sqlite.core.1.0.112.2.nupkg",
+    "nupkg_sha256": "8a03ce6a4864b0c0e8f7d14ae7329a1deae4dd809a2e23be9bef3f4bb9acf887",
+    "release_nuget_content_hash": "sha512-iYj32NThg9oSr/0IvG0HEIVi5/x5qqdqAU4wu8sSYe94e8F+QbrXmsrP/tvWTre4ugkgTgdmPsJdtxDP4TIsEg==",
+    "official_runtime_files": [
+      {
+        "file": "System.Data.SQLite.dll",
+        "sha256": "4f68f8150f8c1d45896a74e047fbe8610e1fb41fcf0af7354f89fdefc963bc25"
+      }
+    ],
+    "notices": [
+      "System.Data.SQLite.Core.nuspec"
+    ]
+  },
+  {
+    "id": "zlib.net/1.0.3",
+    "url": "https://api.nuget.org/v3-flatcontainer/zlib.net/1.0.3/zlib.net.1.0.3.nupkg",
+    "nupkg_sha256": "71c7213499eb17c16bd72a74134336452552334255f09334471fe8f906527afd",
+    "release_nuget_content_hash": "sha512-LvG2IMi1sSsVK+AE/f2yiYh17tEIYWL3dNLuXXUJycAeAr8lrzm5Iuna34kP+NaZXFBBn6etHc2rgH1xQCc6YQ==",
+    "official_runtime_files": [
+      {
+        "file": "zlib.net.dll",
+        "sha256": "4167b599f36af0781b81563bd2179a6d35daa3145f0b6f99ac6d9ee1894b516a"
+      }
+    ],
+    "notices": [
+      "zlib.net.nuspec"
+    ]
+  }
+]

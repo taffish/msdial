@@ -1,19 +1,9 @@
-# Supplemental dependency notices
+# Attribution and third-party notices
 
-These are verbatim public upstream license texts, not replacement licenses.
+MS-DIAL is distributed by the Computational Mass Spectrometry research group and contributors. The source is LGPL-3.0; the upstream authors designate the published binaries and ASCII libraries CC-BY-4.0: https://systemsomicslab.github.io/compms/license/main.html . This package changes only the CLI dispatcher (MSN validation and success status); the release libraries, SQLite and the RawDataHandler-Vendor-UnSupported 1.3.9725.142 reader are from the official Linux release. See the original README, LGPL.txt and THIRD-PARTY-LICENSE-README.md in /opt/msdial. Resource attribution is separate and retained in the fixed Zenodo catalog/receipts.
 
-- MathNet.Numerics.Signed 4.9.0: https://raw.githubusercontent.com/mathnet/mathnet-numerics/v4.9.0/LICENSE.md
-  Git blob `cd1ac9ed383963ee3c37c33e63043de7da7e5de2`, SHA256
-  `d7194681d9a0ab2a4ab5f4797be180f6becd891379b391583601e1b36f02eb69`.
-- ZstdSharp.Port 0.8.1: https://raw.githubusercontent.com/oleg-st/ZstdSharp/f8ec37192fa4037b6580a80ce83c5a7664a322f7/LICENSE
-  Commit matches the package nuspec. SHA256
-  `9a6a7216e532c4ee4f78881d31fb641c27148eb01b2d0e8e3235ffe9a70a662c`.
-- Accord, MessagePack, zlib and SQLite notices are also retained in upstream's
-  `share/source/THIRD-PARTY-LICENSE-README.md`; package metadata and bundled
-  license files are in `share/notices`. NCDK component licenses are extracted
-  from the pinned original source. GPL/LGPL texts come from Debian common-licenses.
-- RawDataHandler-Vendor-UnSupported is the binary provided inside the fixed
-  upstream source archive, under upstream's source-distributable build policy
-  and binary license guidance: https://systemsomicslab.github.io/compms/license/main.html
-  The original upstream README and archive are retained; proprietary vendor
-  reader packages are not added.
+The nuget/ inventory includes the original nuspec, bundled license files and source URL for each of the nine packages available from nuget.org. Their runtime DLLs were compared byte for byte against the pinned official Linux ZIP; raw NUPKG SHA256 and upstream NuGet content hashes are distinct identifiers. RawDataHandler is taken only from the pinned upstream release, not from a guessed NuGet source. No package is restored during CLI compilation.
+
+- MathNet.Numerics.Signed 4.9.0: upstream https://raw.githubusercontent.com/mathnet/mathnet-numerics/v4.9.0/LICENSE.md ; SHA256 d7194681d9a0ab2a4ab5f4797be180f6becd891379b391583601e1b36f02eb69.
+- System.CommandLine 2.0.8: the original MIT license in nuget/System.CommandLine/2.0.8/LICENSE.md is from https://github.com/dotnet/dotnet/blob/94ea82652cdd4e0f8046b5bd5becbd11461482ca/src/command-line-api/LICENSE.md (the commit in its nuspec). Microsoft .NET retains its own notices in the runtime image.
+- Accord, MessagePack, SQLite and zlib notices also appear in the original MS-DIAL third-party notice. The NCDK component licenses are copied from the pinned original source; Debian GPL/LGPL texts are retained. Newtonsoft.Json has its own original license in nuget/.
